@@ -1,0 +1,228 @@
+/* ============================================================
+   Calculator — "Machined Amber" theme
+   A dark brushed-metal chassis with an amber LCD-style display,
+   tactile beveled keys, and an equals key that glows the same
+   amber as the readout it lights up.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap');
+
+:root {
+  --chassis-light: #48484d;
+  --chassis-dark: #2a2a2c;
+  --ink-black: #1e1b14;
+  --amber-glow: #f2a83c;
+  --amber-deep: #b4741c;
+  --key-light: #4e4e52;
+  --key-dark: #37373a;
+  --text-light: #ecece6;
+  --danger: #c9564b;
+
+  --font-display: 'JetBrains Mono', 'Courier New', monospace;
+  --font-ui: 'Inter', -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+  background: radial-gradient(ellipse at 50% 0%, #3a3a3d 0%, #18181a 55%, #0c0c0d 100%);
+}
+
+body {
+  width: min(380px, 92vw);
+  margin: 0;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-family: var(--font-ui);
+  border-radius: 32px;
+  background:
+    repeating-linear-gradient(115deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 3px),
+    linear-gradient(160deg, var(--chassis-light) 0%, var(--chassis-dark) 55%, #1f1f21 100%);
+  box-shadow:
+    0 30px 60px -15px rgba(0, 0, 0, 0.6),
+    0 10px 20px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- Display ---------- */
+
+.display {
+  position: relative;
+  margin: 0;
+  padding: 22px 20px;
+  text-align: right;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 9vw, 2.75rem);
+  letter-spacing: 1px;
+  color: var(--amber-glow);
+  text-shadow: 0 0 10px rgba(242, 168, 60, 0.55), 0 0 2px rgba(242, 168, 60, 0.85);
+  border-radius: 18px;
+  background: linear-gradient(180deg, #211d16, var(--ink-black));
+  box-shadow:
+    inset 0 3px 8px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.4),
+    0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.display::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  background: repeating-linear-gradient(180deg,
+      rgba(0, 0, 0, 0.15) 0px,
+      rgba(0, 0, 0, 0.15) 1px,
+      transparent 1px,
+      transparent 3px);
+}
+
+/* ---------- Keypad layout ---------- */
+
+.numbers {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.first-row,
+.second-row,
+.third-row,
+.zero {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+/* ---------- Buttons ---------- */
+
+button {
+  appearance: none;
+  border: none;
+  cursor: pointer;
+  aspect-ratio: 1;
+  border-radius: 16px;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--text-light);
+  background: linear-gradient(160deg, var(--key-light), var(--key-dark));
+  box-shadow:
+    0 3px 6px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.35);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+}
+
+button:hover {
+  filter: brightness(1.08);
+}
+
+button:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.55),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--amber-glow);
+  outline-offset: 2px;
+}
+
+/* Operators (+ − x ÷) */
+.operator {
+  color: #2a1b04;
+  background: linear-gradient(160deg, var(--amber-glow), var(--amber-deep));
+  box-shadow:
+    0 3px 8px rgba(180, 116, 28, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.25);
+}
+
+.operator:hover {
+  filter: brightness(1.05);
+}
+
+/* Equals — 3rd button in the zero row. Shares the display's glow,
+   as if pressing it is what lights the readout up. */
+.zero > button:nth-child(3) {
+  font-weight: 700;
+  color: #2a1b04;
+  background: linear-gradient(160deg, #ffcf80, var(--amber-glow));
+  box-shadow:
+    0 0 16px rgba(242, 168, 60, 0.55),
+    0 3px 8px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.zero > button:nth-child(3):active {
+  box-shadow:
+    0 0 10px rgba(242, 168, 60, 0.4),
+    inset 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Clear — a quiet ghost button so it never competes with equals */
+.clear {
+  width: 100%;
+  aspect-ratio: auto;
+  height: 52px;
+  background: transparent;
+  border: 1.5px solid var(--danger);
+  color: var(--danger);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  box-shadow: none;
+}
+
+.clear:hover {
+  background: rgba(201, 86, 75, 0.12);
+}
+
+.clear:active {
+  transform: translateY(1px);
+  background: rgba(201, 86, 75, 0.2);
+}
+
+/* ---------- Responsiveness & accessibility ---------- */
+
+@media (max-width: 340px) {
+  .display {
+    font-size: 1.6rem;
+    padding: 18px 16px;
+  }
+
+  button {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
+  }
+
+  button:active {
+    transform: none;
+  }
+}

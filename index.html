@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator</title>
+  <link rel="stylesheet" href="style2.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <p class="display js-display">0</p>
+
+  <div class="numbers">
+  <div class="first-row"><Button onclick="appendNumber(9)">9</Button><Button onclick="appendNumber(8)">8</Button><Button onclick="appendNumber(7)">7</Button><Button class='operator' onclick="chooseOperator('+')">+</Button></div>
+  <div class="second-row"><Button onclick="appendNumber(6)">6</Button><Button onclick="appendNumber(5)">5</Button><Button onclick="appendNumber(4)">4</Button><Button class='operator' onclick="chooseOperator('-')">-</Button></div>
+  <div class="third-row"><Button onclick="appendNumber(3)">3</Button><Button onclick="appendNumber(2)">2</Button><Button onclick="appendNumber(1)">1</Button><Button class='operator' onclick="chooseOperator('x')">x</Button></div>
+  <div class="zero"><Button onclick="appendNumber(0)">0</Button><button onclick="appendNumber('.')">.</button><Button onclick="result()">=</Button><Button class='operator' onclick="chooseOperator('÷')">÷</Button></div>
+  <div class="fifth-row"><Button class="clear" onclick="clearNumber()">Clear</Button></div>
+  </div>
+
+  
+  
+</body>
+
+<script src="script.js"></script>
+</html>
